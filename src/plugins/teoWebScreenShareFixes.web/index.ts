@@ -67,46 +67,6 @@ const settings = definePluginSettings({
   },
 });
 
-function buildCodecArray() {
-  const codecMap = [
-    {
-      name: "AV1",
-      enabled: settings.store.av1,
-      priority: settings.store.av1Priority,
-      key: "AV1",
-    },
-    {
-      name: "H265",
-      enabled: settings.store.h265,
-      priority: settings.store.h265Priority,
-      key: "H265",
-    },
-    {
-      name: "VP9",
-      enabled: settings.store.vp9,
-      priority: settings.store.vp9Priority,
-      key: "VP9",
-    },
-    {
-      name: "H264",
-      enabled: settings.store.h264,
-      priority: settings.store.h264Priority,
-      key: "H264",
-    },
-    {
-      name: "VP8",
-      enabled: settings.store.vp8,
-      priority: settings.store.vp8Priority,
-      key: "VP8",
-    },
-  ];
-
-  return codecMap
-    .filter(codec => codec.enabled)
-    .sort((a, b) => a.priority - b.priority)
-    .map(codec => codec.key);
-}
-
 export default definePlugin({
   name: "WebScreenShareFixesDev",
   authors: [Devs.Kaitlyn],
